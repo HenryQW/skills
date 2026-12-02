@@ -80,7 +80,7 @@ When skills are nested, the outer workflow stays in charge. `shipyard` launches 
 
 #### [🕒 `autonomous-run`](autonomous-run/)
 
-Runs an unattended task with checkpoints, verification, and a handoff.
+Runs unattended work against observable acceptance checks and verifies published GitHub stacks for the handoff.
 
 #### [🧯 `ci-repairbay`](ci-repairbay/)
 
