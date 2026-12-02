@@ -142,7 +142,7 @@ Provides compact GitHub CLI 2.100.0 (2026-09-03) command references with inline 
 
 #### [📝 `living-docs`](living-docs/)
 
-Keeps specifications, implementation briefs, and decisions current as a project changes.
+Keeps specifications, implementation briefs, and decisions current as a project changes. The `living-docs/` directory in this repository is the source for Magpie installations. Submit skill changes here.
 
 #### [🍎 `macos-app`](macos-app/)
 
