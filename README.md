@@ -151,6 +151,10 @@ Guides native macOS app development, helper installation, signing, releases, and
 
 Covers the complete native Miniflux API with resource-specific references and a deterministic request helper that requires configured remote authentication.
 
+#### [🎞️ `motion-continuity`](motion-continuity/)
+
+Finds transitions where users lose their place and guides one approved change at a time, including keyboard and reduced-motion checks.
+
 #### [🖼️ `og-image`](og-image/)
 
 Generates restrained branded Open Graph PNGs from existing identity and product assets.

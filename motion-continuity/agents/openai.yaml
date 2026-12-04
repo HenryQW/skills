@@ -1,0 +1,3 @@
+interface:
+  display_name: "Motion Continuity"
+  short_description: "Audit and improve motion between interface states"
