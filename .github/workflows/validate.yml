@@ -1,0 +1,32 @@
+name: Validate skills
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python3 scripts/validate.py --self-test
+      - name: Validate repository and changed skill introductions
+        env:
+          TARGET: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$TARGET" ] && [ "$TARGET" != 0000000000000000000000000000000000000000 ]; then
+            if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+              TARGET=$(git merge-base "$TARGET" HEAD)
+            fi
+            python3 scripts/validate.py --base-ref "$TARGET"
+          else
+            python3 scripts/validate.py
+          fi
