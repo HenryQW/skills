@@ -10,7 +10,7 @@ Use one skill for a focused job, or connect them as a guarded harness: each skil
 npx skills add HenryQW/skills
 ```
 
-`git-commit`, `git-pr`, and `update-from-main` now ship with [`@henryqw/pi-pr`](https://github.com/HenryQW/pi-harness/tree/main/extensions/pi-pr), not this repository. After version `9.1.0` is published, install the package:
+`git-commit`, `git-pr`, and `update-from-main` now ship with [`@henryqw/pi-pr`](https://github.com/HenryQW/pi-harness/tree/main/extensions/pi-pr), not this repository. Install the package with Pi:
 
 ```bash
 pi install npm:@henryqw/pi-pr
@@ -79,11 +79,11 @@ When skills are nested, the outer workflow stays in charge. `shipyard` launches 
 
 #### [🕒 `autonomous-run`](autonomous-run/)
 
-Runs unattended work against observable acceptance checks and verifies published GitHub stacks for the handoff.
+Runs unattended work against agreed acceptance checks and checks published GitHub stacks against independently recorded expectations.
 
 #### [🧯 `ci-repairbay`](ci-repairbay/)
 
-Diagnoses failing GitHub Actions checks and applies the smallest scoped fix only when explicitly requested.
+Diagnoses failing GitHub Actions checks with a read-only inspector. Applies a scoped local fix when requested.
 
 #### [🤝 `delegated-development`](delegated-development/)
 
@@ -91,7 +91,7 @@ Orchestrates bounded implementer/reviewer subagent pairs in isolated worktrees, 
 
 #### [🗺️ `issue-blueprint`](issue-blueprint/)
 
-Builds a dependency-aware issue graph and publishes it only after approval of the exact plan.
+Renders and validates an issue graph from one set of dependency links. Publishes after approval of the exact graph.
 
 #### [🔧 `issue-workbench`](issue-workbench/)
 
@@ -129,7 +129,7 @@ Adds or audits shared discovery, Markdown, and plain-text routes for public webs
 
 #### [🧠 `agent-memory`](agent-memory/)
 
-Loads confirmed project context, preserves candidates across resumable work, and writes approved decisions and guidance directly to Obsidian; see the [setup guide](agent-memory/references/setup.md).
+Loads relevant project notes, captures durable candidates, and writes approved decisions and guidance to Obsidian. See the [setup guide](agent-memory/references/setup.md).
 
 #### [🔎 `beanquery`](beanquery/)
 
@@ -137,7 +137,7 @@ Runs quick read-only BQL queries against existing Beancount ledgers.
 
 #### [📖 `gh`](gh/)
 
-Provides compact GitHub CLI 2.100.0 (2026-09-03) command references with inline options and details or examples loaded only when needed.
+Looks up GitHub CLI 2.100.0 (2026-09-03) syntax in the bundled manual. Loads details and examples on demand.
 
 #### [📝 `living-docs`](living-docs/)
 
@@ -149,7 +149,7 @@ Guides native macOS app development, helper installation, signing, releases, and
 
 #### [📰 `miniflux`](miniflux/)
 
-Covers the complete native Miniflux API with resource-specific references and a deterministic request helper that requires configured remote authentication.
+Provides resource guides and an authenticated command helper for the native Miniflux API, including server version checks.
 
 #### [🎞️ `motion-continuity`](motion-continuity/)
 

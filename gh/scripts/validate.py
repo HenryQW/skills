@@ -14,6 +14,8 @@ from compact import (  # noqa: E402
     render_help,
     split_sections,
 )
+from test_compact import main as test_compact  # noqa: E402
+from test_topics import main as test_topics  # noqa: E402
 from topics import EXPOSED_TOPICS, render_topic  # noqa: E402
 
 
@@ -44,6 +46,8 @@ def assert_clean(path: Path, content: str) -> None:
 
 
 def main() -> int:
+    test_compact()
+    test_topics()
     snapshot = (REFERENCES / "snapshot.txt").read_text()
     version = snapshot.splitlines()[0].removeprefix("gh version ")
     repository_readme = (ROOT.parent / "README.md").read_text()

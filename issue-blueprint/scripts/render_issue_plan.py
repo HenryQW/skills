@@ -144,10 +144,8 @@ def render(plan_path: Path, out: Path, numbers_path: Path | None, tracker_issue:
 
 
 def self_test() -> None:
-    reference = Path(__file__).resolve().parents[1] / "references" / "issue-plan.md"
-    example = re.search(r"```json[ \t]*\r?\n(.*?)\r?\n```", reference.read_text(), re.DOTALL)
-    assert example is not None
-    validate(json.loads(example.group(1)))
+    reference = Path(__file__).resolve().parents[1] / "references" / "issue-plan.json"
+    load_plan(reference)
 
     plan = {
         "tracker": {"title": "x", "goal": "g", "constraints": ["c"], "non_goals": ["n"], "definition_of_done": ["d"]},
@@ -186,6 +184,11 @@ def self_test() -> None:
     invalid = json.loads(json.dumps(plan))
     invalid["issues"][0]["testing"]["validation"] = "All checks pass."
     assert_invalid(invalid, "concrete integration commands")
+    invalid = json.loads(json.dumps(plan))
+    invalid["issues"][1]["blocks"] = []
+    assert_invalid(invalid, "a.blocks is missing b")
+    for issue in plan["issues"]:
+        del issue["blocks"]
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
         plan_path = root / "plan.json"
@@ -203,6 +206,8 @@ def self_test() -> None:
         render(plan_path, out, nums, "#9")
         assert '"version":1' in (out / "00-tracker.md").read_text()
         assert '"role":"final_check"' in (out / "02-b.md").read_text()
+        assert "## Blocks\n\n#2" in (out / "01-a.md").read_text()
+        assert '"blocked_by":[],"blocks":[2]' in (out / "00-tracker.md").read_text()
         assert "Verification only. Do not edit code" in (out / "02-b.md").read_text()
 
 

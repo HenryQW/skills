@@ -162,12 +162,18 @@ def execute(args):
         if file is not None:
             file.write(raw)
             return {"status": status, "saved": True, "bytes": len(raw)}
-        if not raw:
+        if not raw and args.command != "version":
             return {"status": status}
         try:
             data = json.loads(raw)
-        except ValueError:
+        except ValueError as error:
+            if args.command == "version":
+                raise AccessError("Version endpoint did not return JSON Miniflux build information") from error
             return {"status": status, "content_type": media_type, "bytes": len(raw), "note": "Use --output FILE to save non-JSON response bytes"}
+        if args.command == "version":
+            version = data.get("version") if isinstance(data, dict) else None
+            if not isinstance(version, str) or not version.strip():
+                raise AccessError("Version endpoint did not return a Miniflux version string")
         return {"status": status, "data": scrub(data, secrets + secrets_in(data))}
 
 
@@ -179,6 +185,8 @@ def parser():
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="authenticate via GET /v1/me; emit minimal identity").set_defaults(
         method="GET", path="/v1/me", query=[], json=None, body=None, allow_write=False, output=None)
+    commands.add_parser("version", help="get server build information via GET /v1/version").set_defaults(
+        method="GET", path="/v1/version", query=[], json=None, body=None, allow_write=False, output=None)
     request = commands.add_parser("request", help="send one configured native API request; never retry automatically")
     request.add_argument("method", choices=("GET", "POST", "PUT", "DELETE"))
     request.add_argument("path", help="native API path; base path is preserved")

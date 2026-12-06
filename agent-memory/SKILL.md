@@ -45,7 +45,7 @@ Select at most two exact linked topic slugs, then run:
 python3 <agent_memory_dir>/scripts/memory_context.py --project-root /path/to/project --topic <topic-id> --out .context/memory-context.md
 ```
 
-Read the 6,000-character-capped output only when notes loaded.
+Read the output only when notes loaded.
 
 ## Capture and Distill
 
@@ -61,8 +61,7 @@ Append one guidance candidate per reusable practice:
 python3 <agent_memory_dir>/scripts/append_decision.py --project-root /path/to/project --topic order-processing --guidance "Keep retry policy changes in the application service." --applies-when "Adding or changing an order transport." --change "Retry policy moved from adapters into the shared application service." --improvement "Transport behavior can no longer drift." --attention "Future sessions must keep transport adapters policy-free." --file src/orders/service.py --source "verified implementation"
 ```
 
-Equivalent normalized candidates receive the same stable ID and are recorded
-once. Before the final preview, scan the accepted choices, repository delta,
+Before the final preview, scan the accepted choices, repository delta,
 user corrections, reusable failures, and `.context/progress.md` for missed
 durable candidates. The ledger may confirm a candidate but is not itself memory.
 Then preview with:
@@ -78,9 +77,4 @@ creating or updating its exact final notes and index links:
 python3 <agent_memory_dir>/scripts/distill_memory.py --project-root /path/to/project --source .context/decisions.jsonl --apply
 ```
 
-Apply rejects source or destination drift, writes directly to `Decisions/` or
-`Guidance/`, and adds missing links to `Agent/Memory/index.md`. Do not apply
-before the user confirms the preview. Topic slugs map directly to final
-filenames; never search note bodies to choose a destination. Use
-`.context/progress.md` only to clarify an already durable decision. No durable
-records returns `memory_write=SKIPPED` without asking.
+Use the preview's named destinations. Use `.context/progress.md` only to clarify an already durable decision.

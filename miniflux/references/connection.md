@@ -50,7 +50,7 @@ The URL is the instance base, including any deployment path but excluding `/v1`.
 
 ### Deterministic commands
 
-Resolve `MF` to the absolute `scripts/miniflux.py` path within this skill. Global flags (`--config`, `--allow-http`, `--timeout`) precede `check` / `request`.
+Resolve `MF` to the absolute `scripts/miniflux.py` path within this skill. Place global flags (`--config`, `--allow-http`, `--timeout`) before the subcommand.
 
 Authenticate first; output is only status and minimal user identity:
 
@@ -64,7 +64,7 @@ Read requests and repeated URL-encoded query fields:
 
 ```bash
 python3 "$MF" request GET /v1/feeds
-python3 "$MF" request GET /v1/version
+python3 "$MF" version
 python3 "$MF" request GET /v1/entries \
   --query status=read --query status=unread --query starred=false \
   --query limit=100 --query order=id --query direction=asc

@@ -48,8 +48,7 @@ Run the read-only checker with the GitHub CLI (`gh`) signed in. Use its Markdown
 python3 <skill>/scripts/verify_stack.py OWNER/REPO STACK_NUMBER expected.json
 ```
 
-`expected.json` is an ordered list. Each entry has `number`, `base`, `head`, and `sha` (the full 40-character commit hash).
-A missing member, changed order, mismatched branch or commit, or closed unmerged member fails the check.
+See the checker's `--help` for the expected file format.
 
 ## Handoff
 

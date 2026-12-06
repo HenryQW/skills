@@ -58,6 +58,8 @@ def validate(plan: dict) -> None:
         if not isinstance(acceptance, list) or not acceptance or any(not isinstance(item, str) or not item.strip() for item in acceptance):
             raise SystemExit(f"{issue_id}.acceptance must be a non-empty list")
         for key in ("blocked_by", "blocks"):
+            if key == "blocks" and key not in issue:
+                continue
             values = issue.get(key)
             if not isinstance(values, list) or any(not isinstance(item, str) or not item for item in values):
                 raise SystemExit(f"{issue_id}.{key} must be a list of issue IDs")
@@ -85,6 +87,7 @@ def validate(plan: dict) -> None:
         raise SystemExit(f"{final_id} must be blocked by every non-final issue")
     if final.get("blocks"):
         raise SystemExit(f"{final_id} final_check must not block other issues")
+    blocks = {issue_id: [] for issue_id in ids}
     for issue in issues:
         issue_id = issue["id"]
         validate_testing(issue)
@@ -95,8 +98,9 @@ def validate(plan: dict) -> None:
             missing = deps - known
             if missing:
                 raise SystemExit(f"{issue_id} has unknown {key}: {sorted(missing)}")
-        for blocker in issue.get("blocked_by", []):
-            if issue_id not in by_id[blocker].get("blocks", []):
+        for blocker in dict.fromkeys(issue["blocked_by"]):
+            blocks[blocker].append(issue_id)
+            if "blocks" in by_id[blocker] and issue_id not in by_id[blocker]["blocks"]:
                 raise SystemExit(f"{issue_id} blocked_by {blocker}, but {blocker}.blocks is missing {issue_id}")
         for blocked in issue.get("blocks", []):
             if issue_id not in by_id[blocked].get("blocked_by", []):
@@ -127,6 +131,8 @@ def validate(plan: dict) -> None:
     for index, item in enumerate(plan.get("dropped_findings", []), 1):
         if not item.get("finding") or not item.get("reason"):
             raise SystemExit(f"dropped_findings[{index}] requires finding and reason")
+    for issue in issues:
+        issue.setdefault("blocks", blocks[issue["id"]])
 
 
 def ordered_issues(plan: dict) -> list[dict]:

@@ -34,7 +34,7 @@ Every endpoint in the supplied API manual is covered. References retain its vers
 1. Do not print credentials or inspect config files through tools that expose their contents.
 2. Read the relevant resource reference, then call `request METHOD /v1/...`. Repeat `--query KEY=VALUE` for query fields, including repeated statuses. Use `--json FILE` (or `-` for stdin) for JSON and `--body FILE` for OPML XML. See Connection for runnable examples.
 3. Default to GET. Add `--allow-write` only for explicitly authorized mutations, including GET fetch-content updates. The flag is a transport gate, not permission to invent a mutation.
-4. Get `/v1/version` through the helper when a version-gated feature is needed. Reuse confirmed identity/version facts during this run. For older servers without `/v1/version`, consult System; never interpret authentication or proxy errors as proof of an old version.
+4. Run `python3 "$MF" version` before using a version-gated feature. Reuse verified identity and version data for this run. Consult System for older releases. Authentication or proxy errors do not identify an old release.
 5. Terminal output is redacted. Use `--output NEW_FILE` for exact response bytes, OPML, or secrets (semantics in Connection); never display or commit such files. `202` can mean queued, not completed.
 6. Stop on helper failure. Fix configuration/input or report sanitized HTTP/network errors; never switch to an ad hoc unauthenticated client. Do not replay uncertain mutations. If transient GET retries are appropriate, bound them at the calling layer; the helper performs one attempt. Use official clients only for implementing application code, with the same configured auth and safety rules.
 

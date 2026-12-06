@@ -28,7 +28,4 @@ Local aliases and extensions may not exist elsewhere.
 
 ## Update the snapshot
 
-1. Install/select the intended `gh` version and run `python3 <skill>/scripts/generate.py`. Never hand-edit generated command or topic references.
-2. Inspect `references/snapshot.txt`, command/topic source diffs, and added or removed paths. If a topic's structure changed, update its deterministic renderer in `scripts/topics.py`; its shape checks fail rather than silently dropping new content.
-3. Update the root README's displayed version to exactly match the snapshot.
-4. Run `python3 <skill>/scripts/test_compact.py`, `python3 <skill>/scripts/test_topics.py`, then `python3 <repo>/scripts/validate.py`.
+Select the intended `gh` release and run `python3 <skill>/scripts/generate.py`. Inspect the source and command inventory changes. Update `scripts/topics.py` if the upstream topic structure changes. Run the repository validator.

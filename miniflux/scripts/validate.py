@@ -19,6 +19,7 @@ import miniflux
 
 class APIHandler(BaseHTTPRequestHandler):
     calls = []
+    version_response = ("application/json", {"version": "2.3.2", "commit": "fixture"})
 
     def log_message(self, *args):
         pass
@@ -31,6 +32,10 @@ class APIHandler(BaseHTTPRequestHandler):
         data = {"ok": True}
         if path == "/base/v1/me":
             data = {"id": 7, "username": "reader", "is_admin": False, "password": "not-for-output"}
+        elif path == "/base/v1/version":
+            media_type, data = self.version_response
+        elif path == "/base/version":
+            status, data = 404, {"error_message": "removed"}
         elif path == "/base/v1/entries" and self.command == "PUT":
             status, data = 204, None
         elif path == "/base/v1/api-keys":
@@ -135,6 +140,13 @@ class AccessTests(unittest.TestCase):
             self.assertEqual(self.run_cli("request", "POST", "/v1/discover", "--allow-write", "--json", str(body))[0], 1)
             self.assertEqual(len(APIHandler.calls), count)
 
+    def test_version_refuses_proxy_and_non_version_responses(self):
+        for response in [("text/html", b"<form>Sign in</form>"), ("application/json", {"version": ""})]:
+            with self.subTest(response=response), patch.object(APIHandler, "version_response", response):
+                code, out, error = self.run_cli("version")
+                self.assertEqual((code, out), (1, ""))
+                self.assertIn("Version endpoint did not return", error)
+
     def test_mutation_gate_and_empty_success(self):
         for command in [
             ("request", "PUT", "/v1/entries"),
@@ -178,6 +190,14 @@ class AccessTests(unittest.TestCase):
             xml = Path(directory) / "opml"
             self.assertEqual(self.run_cli("request", "GET", "/v1/export", "--output", str(xml))[0], 0)
             self.assertEqual(xml.read_bytes(), b"<opml/>")
+
+    def test_version_uses_authenticated_route_on_current_servers(self):
+        code, out, err = self.run_cli("version")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(json.loads(out)["data"], {"version": "2.3.2", "commit": "fixture"})
+        self.assertEqual(len(APIHandler.calls), 1)
+        method, path, headers, _ = APIHandler.calls[0]
+        self.assertEqual((method, path, headers["X-Auth-Token"]), ("GET", "/base/v1/version", "env-token"))
 
     def test_root_probe_and_non_miniflux_identity(self):
         self.assertEqual(self.run_cli("request", "GET", "/liveness")[0], 0)

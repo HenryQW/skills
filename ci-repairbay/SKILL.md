@@ -17,11 +17,6 @@ Direct invocation owns `$agent-memory`; nested invocation defers it to the
 caller. Capture only confirmed reusable CI root causes, repository guardrails,
 or durable fix decisions—not status, logs, run IDs, or transient failures.
 
-## Inputs
-
-- `repo_path`: target repository, default `.`; pass as `--repo`.
-- `pr`: optional number or URL; default current-branch PR.
-
 ## Workflow
 
 1. Resolve the URL or PR in `repo_path`; fetch its metadata and changed files.
@@ -31,8 +26,7 @@ or durable fix decisions—not status, logs, run IDs, or transient failures.
    python "<skill>/scripts/inspect_pr_checks.py" --repo "." --pr "<number-or-url>"
    ```
 
-   Add `--json`; add `--log-tail` only when the failure snippet is insufficient.
-   The script uses native `gh pr checks` and `gh run view --log-failed` output.
+   Use `--json` for structured output. Request the full log tail only when the snippet is insufficient.
 3. Report each failing check, run URL, concise evidence, and missing logs without
    overstating certainty. Non-GitHub Actions URLs are external and report-only.
    Inspection or diagnosis stops here.

@@ -20,17 +20,8 @@ decisions.
    - clear multi-issue feature -> continue;
    - standalone spec or glossary edit -> stop;
    - missing repository, spec location, or product behavior -> discover authoritative facts, then ask only for unresolved product decisions.
-2. Read only relevant project instructions, specs, glossary, repository state,
-   issue state, and any supplied Repo Surveyor report. A Surveyor handoff is
-   evidence, not a plan: Issue Blueprint alone owns issue-plan JSON, slicing,
-   dependencies, child validation, adversarial review, and publication. Use
-   project terminology and test domain relationships with concrete scenarios.
-3. Draft the provisional bundle:
-   - implementation handoff spec in the project's spec location;
-   - glossary changes only for changed terms and an ADR only for a surprising, hard-to-reverse trade-off;
-   - issue-plan JSON conforming to `references/issue-plan.md`, including non-goals and any `dropped_findings`;
-   - locally rendered issue graph.
-   Do not create or switch branches, commit, or run target-repository validation while the bundle is provisional. The caller owns the single planning commit after finalization.
+2. Read the relevant project evidence. Use any Repo Surveyor report as input to your own plan.
+3. Draft the provisional spec and issue plan. Update terms that change and record decisions that are hard to reverse. Cite the reason for each excluded finding. Use `references/issue-plan.json` and render with `scripts/render_issue_plan.py`. The caller owns the planning commit after finalization. Keep branch state and target validation untouched while the plan is provisional.
 4. Run blocker rounds with exactly one read-only adversarial reviewer per round. Pass exact artifact and repository paths. The first round must trace every acceptance criterion to concrete evidence and enforce the issue-plan slicing rules. Resolve discoverable facts from authoritative sources; report inaccessible sources as access blockers and ask the user only for material product decisions. Record answers, update the bundle, and re-render before reviewing only changed or unresolved material.
 5. After `PASS`, show the exact spec path, target repository, issue titles, dependency waves, labels, and non-goals. Publish only after explicit approval of that exact graph; earlier plan approval is not publication approval.
 6. If approval is withheld or the graph changes, keep the bundle provisional and return to review. Otherwise publish and finalize as below.
@@ -64,10 +55,8 @@ Approval withheld or publication incomplete leaves the spec provisional. After c
 
 ## Graph rules
 
-- Prefer the fewest cohesive, independently verifiable, non-interfering vertical children; keep non-goals visible and avoid unrequested compatibility or future-proofing.
-- Use the schema and validation ownership in `references/issue-plan.md` as the sole issue-shape contract.
-- The tracker contains the complete graph and explicit waves. Publish blockers before blocked work so bodies can use real issue numbers.
-- `final_check` is the only multi-child integration check. Return defects to the implementation child that owns the failed criterion.
+- Prefer the fewest independently verifiable children. Check that same-wave work can run in parallel without interference.
+- Each child tests its own output and its declared predecessors. Return defects found during final verification to the child that owns the failed criterion.
 
 ## Output discipline
 
