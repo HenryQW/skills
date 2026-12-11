@@ -39,7 +39,7 @@ Choose the smallest entry point that matches the work. Skills can run alone; the
 - One actionable issue: `issue-workbench #<issue>`
 - A repository audit: `repo-surveyor`; add issue planning only when you want a handoff to `issue-blueprint`
 - A basic GitHub pull request in Pi: the packaged `git-pr` skill in `@henryqw/pi-pr`; workflow-managed branch: `pr-launchpad`
-- A pull request blocked by checks: `ci-repairbay`; selected review repair: `review-repairbay`; full review sweep: `pr-comment-sweep`
+- A pull request blocked by checks: `ci-repairbay`; selected review repair: `review-repairbay`; full review sweep in Pi: the packaged `pi-pr-comment-sweep` skill in `@henryqw/pi-pr`
 
 ```mermaid
 flowchart TD
@@ -64,8 +64,6 @@ flowchart TD
   health{"PR healthy?"} -->|CI failing| ci["ci-repairbay"]
   ci --> health
   health -->|Review feedback| repair["review-repairbay"]
-  route -->|Sweep all PR feedback| sweep["pr-comment-sweep"]
-  sweep --> health
   repair --> health
   health -->|Yes| done["Merge-ready"]
   done -->|Durable decisions or guidance| distill["agent-memory distill"]
@@ -96,10 +94,6 @@ Renders and validates an issue graph from one set of dependency links. Publishes
 #### [🔧 `issue-workbench`](issue-workbench/)
 
 Implements one issue, runs a native subagent review, then publishes a PR or returns a verified `shipyard` handoff.
-
-#### [🗣️ `pr-comment-sweep`](pr-comment-sweep/)
-
-Sweeps PR feedback with full initial context, delta-only refetches, compact resume state, and safe batched resolution.
 
 #### [🚀 `pr-launchpad`](pr-launchpad/)
 
